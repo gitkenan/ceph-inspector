@@ -1,0 +1,65 @@
+{
+  "fsid": "12345678-90ab-cdef-1234-567890abcdef",
+  "health": {
+    "status": "HEALTH_WARN",
+    "checks": {
+      "OSD_DOWN": {
+        "severity": "HEALTH_WARN",
+        "summary": {
+          "message": "1 osd down"
+        },
+        "detail": [
+          {
+            "message": "osd.3 is down"
+          }
+        ]
+      }
+    }
+  },
+  "election_epoch": 42,
+  "quorum": [0, 1, 2],
+  "quorum_names": ["mon.a", "mon.b", "mon.c"],
+  "monmap": {
+    "epoch": 3,
+    "mons": [
+      {
+        "rank": 0,
+        "name": "mon.a",
+        "addr": "10.0.0.1:6789/0"
+      },
+      {
+        "rank": 1,
+        "name": "mon.b",
+        "addr": "10.0.0.2:6789/0"
+      },
+      {
+        "rank": 2,
+        "name": "mon.c",
+        "addr": "10.0.0.3:6789/0"
+      }
+    ]
+  },
+  "osdmap": {
+    "epoch": 123,
+    "num_osds": 4,
+    "num_up_osds": 3,
+    "num_in_osds": 4
+  },
+  "pgmap": {
+    "num_pgs": 64,
+    "num_pools": 2,
+    "pgs_by_state": [
+      {
+        "state_name": "active+clean",
+        "count": 60
+      },
+      {
+        "state_name": "active+degraded",
+        "count": 4
+      }
+    ],
+    "bytes_total": 10737418240,
+    "bytes_used": 3221225472,
+    "bytes_avail": 7516192768
+  }
+}

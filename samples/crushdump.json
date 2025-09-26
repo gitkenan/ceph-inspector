@@ -1,0 +1,90 @@
+{
+  "devices": [
+    {
+      "id": 0,
+      "name": "osd.0",
+      "class": "hdd"
+    },
+    {
+      "id": 1,
+      "name": "osd.1",
+      "class": "ssd"
+    },
+    {
+      "id": 2,
+      "name": "osd.2",
+      "class": "hdd"
+    },
+    {
+      "id": 3,
+      "name": "osd.3",
+      "class": "hdd"
+    }
+  ],
+  "types": [
+    { "type_id": 0, "name": "osd" },
+    { "type_id": 1, "name": "host" },
+    { "type_id": 2, "name": "rack" },
+    { "type_id": 3, "name": "root" }
+  ],
+  "buckets": [
+    {
+      "id": -4,
+      "name": "host-a",
+      "type_id": 1,
+      "type_name": "host",
+      "weight": 1.0,
+      "items": [
+        { "id": 0, "weight": 1.0, "pos": 0 },
+        { "id": 1, "weight": 1.0, "pos": 1 }
+      ]
+    },
+    {
+      "id": -5,
+      "name": "host-b",
+      "type_id": 1,
+      "type_name": "host",
+      "weight": 1.0,
+      "items": [
+        { "id": 2, "weight": 1.0, "pos": 0 },
+        { "id": 3, "weight": 1.0, "pos": 1 }
+      ]
+    },
+    {
+      "id": -2,
+      "name": "rack-1",
+      "type_id": 2,
+      "type_name": "rack",
+      "weight": 2.0,
+      "items": [
+        { "id": -4, "weight": 1.0, "pos": 0 },
+        { "id": -5, "weight": 1.0, "pos": 1 }
+      ]
+    },
+    {
+      "id": -1,
+      "name": "default",
+      "type_id": 3,
+      "type_name": "root",
+      "weight": 2.0,
+      "items": [
+        { "id": -2, "weight": 2.0, "pos": 0 }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": 0,
+      "rule_name": "replicated_rule",
+      "ruleset": 0,
+      "type": 1,
+      "min_size": 1,
+      "max_size": 10,
+      "steps": [
+        { "op": "take", "item": -1 },
+        { "op": "chooseleaf_firstn", "num": 0, "type": "host" },
+        { "op": "emit" }
+      ]
+    }
+  ]
+}
